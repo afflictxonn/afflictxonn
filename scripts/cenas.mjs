@@ -23,7 +23,7 @@ export function cenaPrincipal(cfg, tema) {
   const CHAO = 222;
   const S = 3; // tamanho do pixel do dino e dos cactos
   const DX = 70; // posição do dino
-  const dinoW = 24 * S;
+  const dinoW = DINO_CORPO[0].length * S;
   const dinoH = (DINO_CORPO.length + DINO_PERNAS_A.length) * S;
   const xd = DX + dinoW / 2;
 
@@ -112,6 +112,7 @@ ${ceu}
 <g transform="translate(${DX} ${CHAO - dinoH + 2})">
   <g class="pulo">
     <path fill="${tinta}" d="${pixels(DINO_CORPO, 0, 0, S)}"/>
+    <path fill="${tinta}" fill-opacity=".45" d="${pixels(DINO_CORPO, 0, 0, S, (ch) => ch === '+')}"/>
     <rect class="palpebra" x="${DINO_OLHO.col * S}" y="${DINO_OLHO.lin * S}" width="${S}" height="${S}" fill="${tinta}"/>
     <path class="pa" fill="${tinta}" d="${pixels(DINO_PERNAS_A, 0, DINO_CORPO.length * S, S)}"/>
     <path class="pb" fill="${tinta}" d="${pixels(DINO_PERNAS_B, 0, DINO_CORPO.length * S, S)}"/>

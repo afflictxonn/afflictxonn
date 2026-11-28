@@ -7,8 +7,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/placar-escuro.svg?v=459aeb8f">
-    <img alt="Placar com commits, estrelas, PRs, issues e repositórios" src="assets/placar-claro.svg?v=fec3893e" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/placar-escuro.svg?v=64fc26ab">
+    <img alt="Placar com commits, estrelas, PRs, issues e repositórios" src="assets/placar-claro.svg?v=c9a08e37" width="100%">
   </picture>
 </p>
 

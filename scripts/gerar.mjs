@@ -4,6 +4,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { cenaPrincipal, cenaPlacar, cenaLinguagens } from './cenas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -89,4 +90,19 @@ for (const [sufixo, tema] of Object.entries(cfg.temas)) {
   await writeFile(join(raiz, 'assets', `placar-${sufixo}.svg`), cenaPlacar(dados, t));
   await writeFile(join(raiz, 'assets', `linguagens-${sufixo}.svg`), cenaLinguagens(linguagens, t));
 }
+// Coloca ?v=<hash do conteúdo> nos links do README: quando o desenho muda, o link muda e
+// o cache do GitHub/navegador não mostra a imagem antiga.
+const caminhoReadme = join(raiz, 'README.md');
+let readme = await readFile(caminhoReadme, 'utf8');
+readme = await (async () => {
+  let saida = readme;
+  for (const m of readme.matchAll(/assets\/([\w-]+\.svg)(\?v=\w+)?/g)) {
+    const conteudo = await readFile(join(raiz, 'assets', m[1]));
+    const v = createHash('sha1').update(conteudo).digest('hex').slice(0, 8);
+    saida = saida.replace(m[0], `assets/${m[1]}?v=${v}`);
+  }
+  return saida;
+})();
+await writeFile(caminhoReadme, readme);
+
 console.log(`SVGs gerados em assets/ ${demo ? '(modo demo)' : `para @${cfg.usuario}`}`);

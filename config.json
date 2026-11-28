@@ -1,0 +1,14 @@
+{
+  "usuario": "afflictxonn",
+  "nome": "afflictxonn",
+  "subtitulo": "Estudante de Análise e Desenvolvimento de Sistemas - IFG",
+  "tecnologias": ["TypeScript", "React", "Next.js", "Node.js", "SQLite", "Electron", "HTML", "Git"],
+  "linguagens": {
+    "maximo": 6,
+    "ignorar": []
+  },
+  "temas": {
+    "claro": { "painel": "#f7f7f7", "tinta": "#535353" },
+    "escuro": { "painel": "#161b22", "tinta": "#c9d1d9" }
+  }
+}

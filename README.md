@@ -14,7 +14,7 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/linguagens-escuro.svg?v=a8d273d9">
-    <img alt="Linguagens mais usadas" src="assets/linguagens-claro.svg?v=162886db" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/linguagens-escuro.svg?v=00c0b86e">
+    <img alt="Linguagens mais usadas" src="assets/linguagens-claro.svg?v=c103cd43" width="100%">
   </picture>
 </p>
